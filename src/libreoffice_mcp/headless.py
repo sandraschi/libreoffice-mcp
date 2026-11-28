@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -63,8 +65,14 @@ def convert_file(
 
     convert_src, temp_html = _prepare_input(src, target_dir)
 
+    # LibreOffice is single-instance: without an isolated profile a headless call can
+    # attach to the user's GUI instance (or a stale lock) and hang. A dedicated profile
+    # per conversion keeps the headless job independent and lets the process exit.
+    profile_dir = Path(tempfile.mkdtemp(prefix="lo-profile-"))
+
     cmd = [
         str(soffice),
+        f"-env:UserInstallation={profile_dir.as_uri()}",
         "--headless",
         "--norestore",
         "--invisible",
@@ -83,10 +91,14 @@ def convert_file(
             text=True,
             timeout=settings.convert_timeout_sec,
             check=False,
+            stdin=subprocess.DEVNULL,
         )
     except subprocess.TimeoutExpired:
         if temp_html and temp_html.is_file():
-            temp_html.unlink(missing_ok=True)
+            try:
+                temp_html.unlink(missing_ok=True)
+            except OSError:
+                pass
         return {
             "success": False,
             "error": f"Conversion timed out after {settings.convert_timeout_sec}s",
@@ -95,11 +107,19 @@ def convert_file(
         }
     except OSError as exc:
         if temp_html and temp_html.is_file():
-            temp_html.unlink(missing_ok=True)
+            try:
+                temp_html.unlink(missing_ok=True)
+            except OSError:
+                pass
         return {"success": False, "error": str(exc), "input": str(src)}
     finally:
         if temp_html and temp_html.is_file():
-            temp_html.unlink(missing_ok=True)
+            try:
+                temp_html.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+        shutil.rmtree(profile_dir, ignore_errors=True)
 
     if proc is None or proc.returncode != 0:
         return {
