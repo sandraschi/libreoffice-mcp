@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
+
+from .config import installed_env_path
 
 _SECRET_FRAGMENTS = (
     "SECRET",
@@ -18,6 +21,8 @@ _SECRET_FRAGMENTS = (
 
 
 def repo_env_path() -> Path:
+    if getattr(sys, "frozen", False):
+        return installed_env_path()
     return Path(__file__).resolve().parents[2] / ".env"
 
 

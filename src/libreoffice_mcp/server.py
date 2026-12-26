@@ -22,6 +22,7 @@ from .headless import find_soffice
 from .mcp_agentic import libreoffice_agentic_workflow
 from .operations import LibreOfficeOp, execute_libreoffice_operation
 from .prefab_tools import register_prefab_tools
+from .request_log import REQUEST_LOG_PATH, RequestLogMiddleware, new_request_log
 from .sampling import LoSamplingHandler
 from .templates import ensure_builtin_templates
 
@@ -408,6 +409,14 @@ def build_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    request_entries, request_counter = new_request_log()
+    app.add_middleware(RequestLogMiddleware, entries=request_entries, counter=request_counter)
+
+    @app.get(REQUEST_LOG_PATH)
+    async def request_log() -> dict[str, Any]:
+        """Requests answered so far (method, path, status); used by the installer test."""
+        return {"count": request_counter[0], "requests": list(request_entries)}
+
     app.mount("/mcp", _mcp_http)
     app.include_router(api_router, prefix="/api")
     from .studio_routes import studio_router
@@ -460,6 +469,10 @@ def main() -> None:
     if args.http or (not args.stdio and settings.transport == "http"):
         import uvicorn
 
+        # The status pages show this port, and a Writer or Calc started from here
+        # inherits it, so its bridge extension reports to this server.
+        settings.port = args.port
+        os.environ["LIBREOFFICE_MCP_PORT"] = str(args.port)
         app = build_app()
         uvicorn.run(app, host=args.host, port=args.port, log_level="info")
     else:

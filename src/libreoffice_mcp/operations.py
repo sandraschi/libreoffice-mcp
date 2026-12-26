@@ -96,7 +96,7 @@ async def execute_libreoffice_operation(
                 "coworker_artifact_pack → fleet-artifact-pack.odt (merge)",
             ],
             "templates": [t["name"] for t in list_templates()],
-            "fleet_ports": {"backend": 10981, "frontend": 10983},
+            "fleet_ports": {"backend": settings.port, "frontend": 10983},
         }
 
     if operation == "list_templates":

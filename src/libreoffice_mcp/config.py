@@ -1,12 +1,24 @@
 """Settings for LibreOffice paths and extension bridge."""
 
+import os
+import sys
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+def installed_env_path() -> Path:
+    """Settings file of the installed app; its own files are unpacked to a temp folder."""
+    base = os.environ.get("LOCALAPPDATA") or str(Path.home())
+    return Path(base) / "ai.fleet.libreoffice-mcp" / ".env"
+
+
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="LIBREOFFICE_MCP_", env_file=".env")
+    model_config = SettingsConfigDict(
+        env_prefix="LIBREOFFICE_MCP_",
+        env_file=installed_env_path() if getattr(sys, "frozen", False) else ".env",
+        extra="ignore",
+    )
 
     host: str = "127.0.0.1"
     port: int = 10981
@@ -86,7 +98,13 @@ settings = Settings()
 
 
 def reload_settings() -> Settings:
-    """Re-read .env after Settings page save."""
-    global settings
-    settings = Settings()
+    """Re-read .env after Settings page save.
+
+    Updates the shared object: the other modules hold a reference to it.
+    """
+    port = settings.port  # the port this process listens on does not change
+    fresh = Settings()
+    for name in Settings.model_fields:
+        setattr(settings, name, getattr(fresh, name))
+    settings.port = port
     return settings

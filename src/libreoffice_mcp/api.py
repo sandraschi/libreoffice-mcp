@@ -678,7 +678,7 @@ async def api_help() -> dict[str, Any]:
         "success": True,
         "title": "LibreOffice MCP",
         "version": __version__,
-        "ports": {"backend": 10981, "frontend": 10983, "extension_bridge": 8765},
+        "ports": {"backend": settings.port, "frontend": 10983, "extension_bridge": 8765},
         "host": {
             "soffice": "LibreOffice 26.2.3.2+ recommended",
             "env": ["LIBREOFFICE_MCP_SOFFICE_PATH", "LIBREOFFICE_MCP_EXTENSION_BRIDGE_URL"],
