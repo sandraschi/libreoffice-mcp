@@ -1,6 +1,6 @@
 [package]
 name = "libreoffice-mcp-native"
-version = "0.1.0"
+version = "0.3.1"
 description = "Tauri 2.0 desktop app for libreoffice-mcp"
 edition = "2021"
 
