@@ -43,6 +43,7 @@ def read_spreadsheet_data(
                 ],
                 capture_output=True,
                 text=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                 timeout=settings.convert_timeout_sec,
                 check=False,
             )

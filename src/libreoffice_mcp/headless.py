@@ -92,6 +92,7 @@ def convert_file(
             timeout=settings.convert_timeout_sec,
             check=False,
             stdin=subprocess.DEVNULL,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except subprocess.TimeoutExpired:
         if temp_html and temp_html.is_file():

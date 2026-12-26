@@ -324,6 +324,7 @@ def _detect_gpu() -> dict[str, Any]:
             text=True,
             timeout=5,
             check=False,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         if proc.returncode == 0 and proc.stdout.strip():
             lines = proc.stdout.strip().splitlines()

@@ -81,6 +81,7 @@ class Settings(BaseSettings):
                 text=True,
                 timeout=8,
                 check=False,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             ver = (proc.stdout or "").strip()
             return ver or None
