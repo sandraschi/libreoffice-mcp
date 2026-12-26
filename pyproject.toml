@@ -1,6 +1,6 @@
 [project]
 name = "libreoffice-mcp"
-version = "0.3.0"
+version = "0.3.1"
 description = "Fleet LibreOffice MCP — headless convert + bridge (FastMCP 3.3, sampling, prefabs, skills)"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -40,6 +40,10 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "T20"]
 ignore = ["S104", "S310", "S311", "S314", "S608", "S108", "S603", "S301", "S103", "S105", "S607", "S701", "S102", "S307", "S324", "ASYNC230", "B008", "B904", "B025", "B019", "B023", "C901", "UP035", "RUF006", "N806", "E501", "F841", "PLW1510", "BLE001", "RUF022", "E402", "F811", "B006", "B007", "RUF059", "RUF001", "RUF002", "RUF012", "DTZ005", "DTZ006", "DTZ001", "E741", "SIM115", "SIM102", "RUF100", "F401", "D103", "D101", "F821", "TRY002", "E501"]
+
+# Command line scripts talk to the user on stdout
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["T201"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

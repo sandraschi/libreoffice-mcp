@@ -3,7 +3,7 @@
   "description": "Fleet LibreOffice MCP — headless convert, ODT template merge, batch artifact packs, and extension MCP bridge. SOTA Vite dashboard on :10983.",
   "author": "sandraschi",
   "license": "MIT",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "homepage": "https://github.com/sandraschi/libreoffice-mcp",
   "repository": "https://github.com/sandraschi/libreoffice-mcp",
   "tags": ["libreoffice", "pdf", "convert", "odt", "documents", "mcp", "headless"],
