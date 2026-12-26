@@ -1,8 +1,8 @@
 use std::fs;
+use std::io::{BufRead, BufReader, Read};
 use std::net::{SocketAddr, TcpStream};
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
-use std::str::FromStr;
 use std::sync::Mutex;
 use std::thread;
 use std::time::Duration;
@@ -11,6 +11,8 @@ use tauri::{AppHandle, Emitter, Manager, path::BaseDirectory};
 pub struct BackendProcess(pub Mutex<Option<Child>>);
 
 const BACKEND_NAME: &str = "libreoffice-mcp-backend.exe";
+/// Own port of the installed app, so it runs next to the dev server on 10981.
+const BACKEND_PORT: u16 = 11336;
 
 fn dev_backend_path() -> Option<PathBuf> {
     if !cfg!(debug_assertions) { return None; }
@@ -108,34 +110,71 @@ fn stop_leftover_backend(backend_path: &std::path::Path) {
     }
 }
 
+/// Writes the backend's output to backend-spawn.log. The pipe must be read, or a full
+/// buffer would stop the backend.
+fn copy_to_log<R: Read + Send + 'static>(stream: R, app: AppHandle) {
+    thread::spawn(move || {
+        for line in BufReader::new(stream).split(b'\n').map_while(Result::ok) {
+            log_line(&app, String::from_utf8_lossy(&line).trim_end());
+        }
+    });
+}
+
 pub fn spawn_backend(app: AppHandle, state: &BackendProcess) -> Result<String, String> {
     stop_managed_child(state);
     let path = materialize_backend(&app)?;
     stop_leftover_backend(&path);
 
-    let addr = SocketAddr::from_str("127.0.0.1:10981").unwrap();
+    let addr = SocketAddr::from(([127, 0, 0, 1], BACKEND_PORT));
     // The check below only sees that something answers on the port, so another server
     // there would pass for this app's backend.
     if TcpStream::connect_timeout(&addr, Duration::from_millis(500)).is_ok() {
-        let msg = "Port 10981 is in use by another program".to_string();
+        let msg = format!("Port {BACKEND_PORT} is in use by another program");
         log_line(&app, &msg);
         return Err(msg);
     }
 
+    // A folder the user can write to; the install folder is the fallback.
+    let workdir = app
+        .path()
+        .app_local_data_dir()
+        .ok()
+        .filter(|dir| fs::create_dir_all(dir).is_ok())
+        .or_else(|| path.parent().map(PathBuf::from))
+        .unwrap_or_else(|| PathBuf::from("."));
+    log_line(&app, &format!("spawning {} on port {BACKEND_PORT}", path.display()));
+
     let mut cmd = Command::new(&path);
     cmd
-        .args(["--http", "--port", "10981"])
+        .args(["--http", "--host", "127.0.0.1", "--port", &BACKEND_PORT.to_string()])
+        .current_dir(&workdir)
         .env("LIBREOFFICE_TAURI", "1")
-        .stdout(Stdio::null())
-        .stderr(Stdio::null());
-    let child = cmd.spawn().map_err(|e| format!("spawn failed: {e}"))?;
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW, or a terminal opens next to the app
+    }
+    let mut child = cmd.spawn().map_err(|e| {
+        let msg = format!("spawn failed: {e}");
+        log_line(&app, &msg);
+        msg
+    })?;
+    if let Some(out) = child.stdout.take() {
+        copy_to_log(out, app.clone());
+    }
+    if let Some(err) = child.stderr.take() {
+        copy_to_log(err, app.clone());
+    }
     state.0.lock().unwrap().replace(child);
 
     let app_health = app.clone();
     thread::spawn(move || {
-        for attempt in 0..30 {
+        for _ in 0..30 {
             thread::sleep(Duration::from_secs(2));
             if TcpStream::connect_timeout(&addr, Duration::from_secs(2)).is_ok() {
+                log_line(&app_health, &format!("backend answers on port {BACKEND_PORT}"));
                 let _ = app_health.emit("backend-status", "ready");
                 return;
             }
@@ -143,5 +182,5 @@ pub fn spawn_backend(app: AppHandle, state: &BackendProcess) -> Result<String, S
         let _ = app_health.emit("backend-status", "error: backend not reachable");
     });
 
-    Ok("Backend starting on port 10981".into())
+    Ok(format!("Backend starting on port {BACKEND_PORT}"))
 }
