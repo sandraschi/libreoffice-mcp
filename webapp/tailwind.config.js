@@ -25,6 +25,9 @@ export default {
         },
         acid: '#aaff00',
       },
+      // The border greys are too dark to read as text (2:1 on ink-950); these reach 5:1 or more.
+      textColor: { ink: { 500: '#9aa4af', 600: '#838d98' } },
+      placeholderColor: { ink: { 600: '#838d98' } },
     },
   },
   plugins: [],

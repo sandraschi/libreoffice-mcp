@@ -19,6 +19,7 @@
 - The version number is the same everywhere; it was 0.3.0, 0.3.0-alpha.1 or 0.1.0 depending on the file.
 
 ### Fixed
+- Grey text, such as the menu and the connection status, was too dark to read.
 - The desktop app did not start on a PC without the Microsoft Visual C++ runtime. The runtime is now built in.
 - Settings saved in the installed app were written to a temp folder and never read again. They are now kept in
   `%LOCALAPPDATA%\ai.fleet.libreoffice-mcp\.env`.
