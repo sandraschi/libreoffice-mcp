@@ -13,6 +13,11 @@
 - Tests: 6 new API tests (shutdown dry-run, diagnostics, llm aliases); coverage floor 45%
 
 ### Fixed
+- Closing the desktop app left its backend server running, and the next start used that old server, also after
+  an update (fleet BUG-136). The app now stops the whole backend on exit, and at startup removes a server that an
+  earlier run left behind. Dev servers and services on the port are not touched.
+- The desktop app reports when another program holds its port. It used to say "ready" and show the other server.
+- The desktop shell did not compile: `backend.rs` had missing imports.
 - CORS `allow_origin_regex` unconditional (was gated on `LIBREOFFICE_TAURI`)
 - Ruff: removed `S110`/`S112` footgun ignores, enabled `T20` print ban
 - Pyright: 16 pre-existing errors fixed (PrefabApp/Card kwargs were runtime bugs too)
