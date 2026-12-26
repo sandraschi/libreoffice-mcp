@@ -1,6 +1,6 @@
 # Configuration
 
-All settings use prefix `LIBREOFFICE_MCP_` (`.env` or environment). The Settings page writes to repo-root `.env` and hot-reloads.
+All settings use prefix `LIBREOFFICE_MCP_` (`.env` or environment). The Settings page writes to repo-root `.env` and hot-reloads. The installed app uses `%LOCALAPPDATA%\ai.fleet.libreoffice-mcp\.env` instead.
 
 ## Core
 
@@ -9,7 +9,7 @@ All settings use prefix `LIBREOFFICE_MCP_` (`.env` or environment). The Settings
 | `SOFFICE_PATH` | auto-detect | Path to `soffice.exe` / `soffice` — **required for convert/merge** |
 | `EXTENSION_BRIDGE_URL` | `http://127.0.0.1:8765/mcp` | WriterAgent / mcp-libre MCP (optional live editing) |
 | `HOST` | `127.0.0.1` | Backend bind |
-| `PORT` | `10981` | Backend port |
+| `PORT` | `10981` | Backend port (installed app: always 11336) |
 | `CONVERT_TIMEOUT_SEC` | `120` | Headless job timeout |
 
 ## Directories

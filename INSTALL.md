@@ -35,12 +35,22 @@ LIBREOFFICE_MCP_SOFFICE_PATH=C:\Program Files\LibreOffice\program\soffice.exe
 
 ## Step 2 — Install libreoffice-mcp
 
+### Recommended: Windows installer
+
+1. Download `libreoffice-mcp-0.3.1-setup.exe` from [GitHub Releases](https://github.com/sandraschi/libreoffice-mcp/releases).
+2. Run it. It is unsigned, so Windows SmartScreen warns: choose **More info > Run anyway**.
+3. Start **LibreOffice MCP** from the Start menu.
+
+The app brings its own Python backend on port **11336**, so it can run next to the developer setup (10981/10983).
+Settings saved in the app are kept in `%LOCALAPPDATA%\ai.fleet.libreoffice-mcp\.env`, the backend log in
+`%LOCALAPPDATA%\ai.fleet.libreoffice-mcp\logs\backend-spawn.log`.
+
 ### Option A — Claude Desktop (.mcpb)
 
-1. Download `libreoffice-mcp-v0.2.0.mcpb` from GitHub Releases (or `just mcpb-pack` locally).
+1. Download `libreoffice-mcp-0.3.1.mcpb` from [GitHub Releases](https://github.com/sandraschi/libreoffice-mcp/releases).
 2. Drag the `.mcpb` onto Claude Desktop.
 3. Configure **soffice path** when prompted if LibreOffice is non-standard.
-4. Requires **Python 3.12+** on the host.
+4. Requires [uv](https://docs.astral.sh/uv/) on the PATH; it fetches Python 3.12+ and the packages.
 
 ### Option B — mcpb CLI
 
@@ -48,7 +58,7 @@ LIBREOFFICE_MCP_SOFFICE_PATH=C:\Program Files\LibreOffice\program\soffice.exe
 npx @anthropic-ai/mcpb install https://github.com/sandraschi/libreoffice-mcp
 ```
 
-### Option C — Full stack (recommended)
+### Option C - Full stack from source (developers)
 
 ```powershell
 winget install Casey.Just   # optional recipe runner
@@ -65,13 +75,7 @@ MCD launcher: `mcp-central-docs\starts\libreoffice-mcp-start.bat`
 ### Option D — Native desktop (Tauri)
 
 Bundles the Python backend + webapp UI. **Still requires LibreOffice on the machine.**
-
-```powershell
-Set-Location native
-.\build.ps1
-```
-
-Installer: `native\target\release\bundle\nsis\LibreOffice MCP_0.3.0-alpha.1_x64-setup.exe` (or download from [GitHub Releases](https://github.com/sandraschi/libreoffice-mcp/releases))
+Use the installer above; to build it yourself see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ### Option E — Live Writer bridge extension (.oxt)
 

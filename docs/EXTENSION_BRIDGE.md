@@ -35,7 +35,7 @@ Or:
 
 - Bridge **auto-starts** on LibreOffice launch (`Jobs.xcu` → `onStartup`)
 - **Tools → MCP Bridge** menu: Start / Stop / Status
-- Polls `http://127.0.0.1:10981` (override with env `LIBREOFFICE_MCP_PORT`)
+- Polls `http://127.0.0.1:10981` (override with env `LIBREOFFICE_MCP_PORT`). The installed app listens on 11336: a Writer or Calc opened from the app gets the right port, but close LibreOffice first, because a running LibreOffice keeps the port it was started with
 
 Start libreoffice-mcp first:
 

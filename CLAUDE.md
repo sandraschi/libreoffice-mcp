@@ -7,7 +7,7 @@ packs) + optional live Writer/Calc bridges. Backend :10981, frontend :10983.
 
 - `just install` — uv sync + webapp deps. `just serve` — full stack via start.ps1.
 - `just test` — pytest. `just lint` / `just fmt` — ruff + biome. `just certify` — all gates.
-- `just pack` — canonical MCPB pipeline (mcpb/pack.ps1: wipe + fresh-copy + checks).
+- `just pack` - canonical MCPB pipeline (scripts/mcpb-pack.ps1: wipe + fresh-copy + checks).
 - Server: `src/libreoffice_mcp/server.py` (FastMCP tools) + `api.py` (FastAPI REST).
 - Never call bare `mcpb pack` — it ships a stale `mcpb/src` stage.
 

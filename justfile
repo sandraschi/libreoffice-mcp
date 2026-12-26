@@ -79,9 +79,8 @@ install-calc-oxt:
     powershell.exe -NoProfile -File "{{REPO}}/scripts/install-bridge-calc-oxt.ps1"
 
 # Pack via the canonical pipeline (wipe + fresh-copy src -> mcpb/src, checks, pack).
-# Never call bare `mcpb pack` — it ships a stale stage (see mcpb/pack.ps1).
-pack mcpb-pack:
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "{{REPO}}/mcpb/pack.ps1"
+# Never call bare `mcpb pack` - it ships a stale stage (see scripts/mcpb-pack.ps1).
+pack: mcpb-pack
 
 # --- Native  Tauri 2 ---
 

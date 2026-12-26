@@ -1,7 +1,8 @@
 
-## [Unreleased] — 2026-10-04 (assfix)
+## [0.3.1] - 2026-12-26
 
 ### Added
+- REST: `GET /api/v1/request-log` (method, path and status of the last 200 requests), used by the installer test
 - REST: `POST /api/shutdown` (orderly exit for service restarts), `GET /api/v1/diagnostics`
 - REST: `/api/llm/providers`, `/api/llm/models`, `/api/llm/onboarding`,
   `/api/llm/chat` + `/api/llm/chat/stream` backend proxy aliases
@@ -12,7 +13,22 @@
 - Tool surface: `annotations=` on all portmanteaus, `## Return Format` + `## Examples`
 - Tests: 6 new API tests (shutdown dry-run, diagnostics, llm aliases); coverage floor 45%
 
+### Changed
+- The installed app has its own port, 11336. It used the developer port 10981, so app and dev server could not run
+  together. A Writer or Calc opened from the app gets the new port for its live bridge.
+- The version number is the same everywhere; it was 0.3.0, 0.3.0-alpha.1 or 0.1.0 depending on the file.
+
 ### Fixed
+- Settings saved in the installed app were written to a temp folder and never read again. They are now kept in
+  `%LOCALAPPDATA%\ai.fleet.libreoffice-mcp\.env`.
+- Saving settings really applies them: most of the server kept using the old values until a restart.
+- A `.env` with `LIBREOFFICE_MCP_SAMPLING_*` lines, like `.env.example`, stopped the server at startup.
+- Desktop app: no terminal window next to the app, and the backend's messages go to `backend-spawn.log`.
+- Desktop app: the API Docs page showed the app itself instead of the API documentation.
+- The last sidebar links could not be reached in a window of 800 pixels height; the sidebar scrolls now.
+- Claude Desktop bundle: it could only start where the Python packages were already installed, and its settings had
+  no effect. It now installs its packages with uv and passes the settings on.
+- The installer build checks real answers of the packaged backend before it continues.
 - Closing the desktop app left its backend server running, and the next start used that old server, also after
   an update (fleet BUG-136). The app now stops the whole backend on exit, and at startup removes a server that an
   earlier run left behind. Dev servers and services on the port are not touched.
@@ -26,7 +42,7 @@
 - `justfile`: joined split `Set-Location` recipes; `pack` delegates to `mcpb/pack.ps1`
 - `.gitignore`: fixed `reports/` typo, added `*.mcpb`/`*.bak*`, `uv.lock` now committed
 
-## [Unreleased] — 2026-06-14
+## [0.3.0] follow-up - 2026-06-14
 
 ### Fixed
 - Tauri build: resolved Rust crate conflict (brotli/alloc-no-stdlib)

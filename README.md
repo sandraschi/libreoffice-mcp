@@ -2,7 +2,17 @@
 
 General-purpose LibreOffice automation for agents and humans — headless **Writer, Calc, and Impress** conversion, ODT template merge, PDF combine, folder watch, **live Writer typewriter**, and optional extension MCP.
 
-**Version 0.3.0** · [INSTALL.md](INSTALL.md) · [docs/LIVE_STUDIO_PLAN.md](docs/LIVE_STUDIO_PLAN.md) · [docs/FEATURES.md](docs/FEATURES.md) · [docs/LIVE_WRITER.md](docs/LIVE_WRITER.md) · [docs/EXTENSION_CALC_BRIDGE.md](docs/EXTENSION_CALC_BRIDGE.md) · [docs/COMPARISON-OTHER-LO-MCP.md](docs/COMPARISON-OTHER-LO-MCP.md)
+**Version 0.3.1** · [INSTALL.md](INSTALL.md) · [docs/LIVE_STUDIO_PLAN.md](docs/LIVE_STUDIO_PLAN.md) · [docs/FEATURES.md](docs/FEATURES.md) · [docs/LIVE_WRITER.md](docs/LIVE_WRITER.md) · [docs/EXTENSION_CALC_BRIDGE.md](docs/EXTENSION_CALC_BRIDGE.md) · [docs/COMPARISON-OTHER-LO-MCP.md](docs/COMPARISON-OTHER-LO-MCP.md)
+
+## Install (Windows)
+
+1. Install [LibreOffice](https://www.libreoffice.org/download/) first. This app uses it and does not include it.
+2. Download `libreoffice-mcp-0.3.1-setup.exe` from [Releases](https://github.com/sandraschi/libreoffice-mcp/releases) and run it.
+   The installer is unsigned, so Windows SmartScreen warns: choose **More info > Run anyway**.
+3. Start **LibreOffice MCP** from the Start menu.
+
+For Claude Desktop, download `libreoffice-mcp-0.3.1.mcpb` from the same page (needs [uv](https://docs.astral.sh/uv/)).
+More ways to install: [INSTALL.md](INSTALL.md).
 
 ## How it runs
 
@@ -41,8 +51,9 @@ General-purpose LibreOffice automation for agents and humans — headless **Writ
 | Backend (HTTP `/mcp` + REST) | **10981** |
 | Webapp dashboard | **10983** |
 | Extension MCP bridge | **8765** |
+| Installed desktop app (backend) | **11336** |
 
-## Quick start
+## Run from source
 
 ```powershell
 just install
