@@ -26,11 +26,18 @@ layout) or **batch pack** (raw markdown → single PDF). Outputs land in
 Placeholders: `TITLE`, `DATE`, `SUMMARY`, `BODY` (rich markdown allowed in BODY).
 
 ```python
-libreoffice(operation="merge", template="fleet-report.odt", output_format="pdf",
-            output_stem="weekly-2026-10-04",
-            placeholders={"TITLE": "Fleet Weekly", "DATE": "2026-10-04",
-                          "SUMMARY": "All stacks green.",
-                          "BODY": "## Highlights\n\n- LibreOffice assfix landed\n\n## Next\n\n- Board pack"})
+libreoffice(
+    operation="merge",
+    template="fleet-report.odt",
+    output_format="pdf",
+    output_stem="weekly-2026-10-04",
+    placeholders={
+        "TITLE": "Fleet Weekly",
+        "DATE": "2026-10-04",
+        "SUMMARY": "All stacks green.",
+        "BODY": "## Highlights\n\n- LibreOffice assfix landed\n\n## Next\n\n- Board pack",
+    },
+)
 # or the canned workflow:
 # run_workflow("coworker_weekly_report_pdf", params={...})
 ```
@@ -40,12 +47,19 @@ libreoffice(operation="merge", template="fleet-report.odt", output_format="pdf",
 Placeholders: `TITLE`, `DATE`, `KPI_TABLE`, `NARRATIVE`, `ACTION_ITEMS`.
 
 ```python
-libreoffice(operation="merge", template="fleet-board-pack.odt", output_format="pdf",
-            output_stem="board-pack-2026-10",
-            placeholders={"TITLE": "Board Pack", "DATE": "2026-10-04",
-                          "KPI_TABLE": "Uptime 99.9% | Deploys 14 | Incidents 0",
-                          "NARRATIVE": "## Narrative\n\nSteady quarter.",
-                          "ACTION_ITEMS": "- Approve Q4 plan"})
+libreoffice(
+    operation="merge",
+    template="fleet-board-pack.odt",
+    output_format="pdf",
+    output_stem="board-pack-2026-10",
+    placeholders={
+        "TITLE": "Board Pack",
+        "DATE": "2026-10-04",
+        "KPI_TABLE": "Uptime 99.9% | Deploys 14 | Incidents 0",
+        "NARRATIVE": "## Narrative\n\nSteady quarter.",
+        "ACTION_ITEMS": "- Approve Q4 plan",
+    },
+)
 # or: run_workflow("coworker_board_pack", params={...})
 ```
 
@@ -53,12 +67,21 @@ libreoffice(operation="merge", template="fleet-board-pack.odt", output_format="p
 
 ```python
 # Merge path (branded): TITLE, DATE, FILE_COUNT, BODY
-libreoffice(operation="merge", template="fleet-artifact-pack.odt", output_format="pdf",
-            placeholders={"TITLE": "Sprint Artifacts", "DATE": "2026-10-04",
-                          "FILE_COUNT": "3", "BODY": "## Contents\n\n- spec.md\n- demo.mp4"})
+libreoffice(
+    operation="merge",
+    template="fleet-artifact-pack.odt",
+    output_format="pdf",
+    placeholders={
+        "TITLE": "Sprint Artifacts",
+        "DATE": "2026-10-04",
+        "FILE_COUNT": "3",
+        "BODY": "## Contents\n\n- spec.md\n- demo.mp4",
+    },
+)
 # Batch path (fast, unbranded): many .md straight to one PDF
-libreoffice(operation="batch_pack", input_paths=["a.md", "b.md", "c.md"],
-            pack_title="Sprint Artifacts")
+libreoffice(
+    operation="batch_pack", input_paths=["a.md", "b.md", "c.md"], pack_title="Sprint Artifacts"
+)
 # or: run_workflow("coworker_artifact_pack", ...) / run_workflow("batch_markdown_pack", ...)
 ```
 

@@ -10,8 +10,7 @@ import urllib.request
 
 import uno
 import unohelper
-from com.sun.star.sheet import DataPilotFieldOrientation
-from com.sun.star.sheet import GeneralFunction
+from com.sun.star.sheet import DataPilotFieldOrientation, GeneralFunction
 from com.sun.star.task import XJobExecutor
 
 MCP_PORT = os.environ.get("LIBREOFFICE_MCP_PORT", "10981")

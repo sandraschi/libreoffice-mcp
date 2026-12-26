@@ -88,37 +88,44 @@ plus `run_macro` / `run_python_macro`.
 
 ```python
 # 1. Single convert, tracked as a job for the webapp Jobs page
-libreoffice(operation="convert", input_path="C:/docs/report.md",
-            output_format="pdf", queue_job=True)
+libreoffice(
+    operation="convert", input_path="C:/docs/report.md", output_format="pdf", queue_job=True
+)
 
 # 2. ODT template merge (rich markdown allowed in BODY fields)
-libreoffice(operation="merge", template="fleet-report.odt", output_format="pdf",
-            placeholders={"TITLE": "Weekly", "DATE": "2026-10-04",
-                          "SUMMARY": "Shipped.", "BODY": "## Highlights\n\n- Item one"})
+libreoffice(
+    operation="merge",
+    template="fleet-report.odt",
+    output_format="pdf",
+    placeholders={
+        "TITLE": "Weekly",
+        "DATE": "2026-10-04",
+        "SUMMARY": "Shipped.",
+        "BODY": "## Highlights\n\n- Item one",
+    },
+)
 
 # 3. Batch pack: many markdown files -> one PDF
-libreoffice(operation="batch_pack", input_paths=["a.md", "b.md"],
-            pack_title="Sprint Pack")
+libreoffice(operation="batch_pack", input_paths=["a.md", "b.md"], pack_title="Sprint Pack")
 
 # 4. Combine PDFs
-libreoffice(operation="pdf_merge", input_paths=["a.pdf", "b.pdf"],
-            output_stem="combined")
+libreoffice(operation="pdf_merge", input_paths=["a.pdf", "b.pdf"], output_stem="combined")
 
 # 5. Watch a scans folder (PDF in, converted out)
-libreoffice(operation="watch_start", watch_path="C:/Scans/Inbox",
-            watch_glob="*.pdf", output_format="pdf")
+libreoffice(
+    operation="watch_start", watch_path="C:/Scans/Inbox", watch_glob="*.pdf", output_format="pdf"
+)
 
 # 6. Live write: prompt -> watch Writer type (falls back to headless ODT)
-libreoffice_writer(operation="live_write", prompt="Draft a Q3 memo",
-                   max_words=300)
+libreoffice_writer(operation="live_write", prompt="Draft a Q3 memo", max_words=300)
 
 # 7. Calc pivot demo: seed typewriter data + Data Pilot pivot
-libreoffice_calc(operation="live_pivot_demo", source_range="A1:D7",
-                 row_field="Region", data_field="Revenue")
+libreoffice_calc(
+    operation="live_pivot_demo", source_range="A1:D7", row_field="Region", data_field="Revenue"
+)
 
 # 8. Proxy a live extension tool
-libreoffice(operation="bridge_call", bridge_tool="<name-from-bridge_discover>",
-            bridge_arguments={})
+libreoffice(operation="bridge_call", bridge_tool="<name-from-bridge_discover>", bridge_arguments={})
 ```
 
 Template placeholder sets: `fleet-report.odt` → TITLE, DATE, SUMMARY, BODY;
