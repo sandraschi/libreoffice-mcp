@@ -89,7 +89,7 @@ export function Sidebar() {
         )}
       </div>
 
-      <nav className="flex-1 py-4 space-y-1 px-2 overflow-hidden">
+      <nav className="flex-1 min-h-0 py-4 space-y-1 px-2 overflow-y-auto overflow-x-hidden">
         {NAV.map(({ to, icon: Icon, label }) => {
           const active =
             to === '/'

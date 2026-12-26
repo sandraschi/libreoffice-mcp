@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { BookOpen } from 'lucide-react'
+import { apiPath } from '../lib/api'
 
 export function ApiDocs() {
   return (
@@ -14,12 +15,12 @@ export function ApiDocs() {
           API Docs
         </h1>
         <p className="text-sm text-ink-500 mt-1">
-          FastAPI Swagger UI — proxied from backend :10981
+          FastAPI Swagger UI - served by the backend
         </p>
       </div>
       <iframe
         title="OpenAPI Swagger"
-        src="/docs"
+        src={apiPath('/docs')}
         className="flex-1 w-full rounded-lg border border-ink-700 bg-white min-h-0"
       />
     </motion.div>

@@ -69,7 +69,9 @@ export function Status() {
           <div className="bg-ink-900 border border-ink-700 rounded-lg overflow-hidden">
             <div className="px-4 py-3 border-b border-ink-700 flex items-center gap-2">
               <Server size={13} className="text-amber-400" />
-              <span className="text-sm text-ink-200">Backend :10981</span>
+              <span className="text-sm text-ink-200">
+                Backend :{health.ports.backend}
+              </span>
             </div>
             <div className="px-4 py-1">
               <Row label="MCP version" value={health.version} mono />

@@ -208,8 +208,10 @@ export type StudioOpenResult = {
   error?: string
 }
 
-/** Empty in dev (Vite proxy); direct backend URL in Tauri production build. */
-export const API_BASE = import.meta.env.DEV ? '' : 'http://127.0.0.1:10981'
+/** Empty in dev (Vite proxy). native/build.ps1 sets VITE_API_BASE to the installed app's port. */
+export const API_BASE = import.meta.env.DEV
+  ? ''
+  : (import.meta.env.VITE_API_BASE ?? 'http://127.0.0.1:10981')
 
 export function apiPath(path: string): string {
   return `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`
