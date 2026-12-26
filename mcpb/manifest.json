@@ -1,20 +1,23 @@
 {
   "manifest_version": "0.2",
   "name": "libreoffice-mcp",
-  "version": "0.3.0-alpha.1",
+  "version": "0.3.1",
   "description": "General-purpose LibreOffice MCP — Writer/Calc/Impress convert, merge, batch, PDF merge, folder watch, upload, agentic workflows",
   "author": {
     "name": "sandraschi"
   },
   "server": {
     "type": "python",
-    "entry_point": "src/libreoffice_mcp/server.py",
+    "entry_point": "run_server.py",
     "mcp_config": {
-      "command": "python",
-      "args": ["-m", "libreoffice_mcp.server", "--stdio"],
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "run_server.py"],
       "env": {
-        "PYTHONPATH": "${PWD}/src",
-        "PYTHONUNBUFFERED": "1"
+        "PYTHONUNBUFFERED": "1",
+        "LIBREOFFICE_MCP_SOFFICE_PATH": "${user_config.LIBREOFFICE_MCP_SOFFICE_PATH}",
+        "LIBREOFFICE_MCP_EXTENSION_BRIDGE_URL": "${user_config.LIBREOFFICE_MCP_EXTENSION_BRIDGE_URL}",
+        "LIBREOFFICE_MCP_SAMPLING_BASE_URL": "${user_config.LIBREOFFICE_MCP_SAMPLING_BASE_URL}",
+        "LIBREOFFICE_MCP_SAMPLING_MODEL": "${user_config.LIBREOFFICE_MCP_SAMPLING_MODEL}"
       }
     }
   },
