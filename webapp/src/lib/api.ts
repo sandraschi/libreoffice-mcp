@@ -241,7 +241,9 @@ export function installTauriApiShim(): void {
 }
 
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(apiPath(path))
+  // no-store: with the cache on, Chrome queues identical requests one by one,
+  // so slow ones (/api/llm/discover) held up the next page for 20 s.
+  const res = await fetch(apiPath(path), { cache: 'no-store' })
   if (!res.ok) {
     throw new Error(`${path} → ${res.status}`)
   }
