@@ -6,36 +6,56 @@ test.describe('LibreOffice MCP dashboard', () => {
   test('dashboard loads with health banner and stats', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
-    await expect(page.getByText('LibreOffice MCP')).toBeVisible()
-    await expect(page.getByText('Templates')).toBeVisible()
-    await expect(page.getByText('Jobs')).toBeVisible()
+    // The page shows Loading... until the local AI search has finished.
+    const main = page.getByRole('main')
+    await expect(main.getByText(/^LibreOffice MCP/)).toBeVisible({
+      timeout: 30_000,
+    })
+    await expect(main.getByText('Running', { exact: true })).toBeVisible()
+    await expect(main.getByText('Jobs', { exact: true })).toBeVisible()
   })
 
   test('sidebar navigates all primary routes', async ({ page }) => {
     await page.goto('/')
-    const routes: Array<{ link: string; heading: string }> = [
-      { link: 'Simple Actions', heading: 'Simple Actions' },
-      { link: 'Workflows', heading: 'Workflows' },
-      { link: 'Convert', heading: 'Convert' },
-      { link: 'Templates', heading: 'Templates' },
-      { link: 'Batch Pack', heading: 'Batch Pack' },
-      { link: 'Output', heading: 'Output' },
-      { link: 'Upload', heading: 'Upload' },
-      { link: 'Jobs', heading: 'Jobs' },
-      { link: 'Apps Hub', heading: 'Fleet Apps Hub' },
-      { link: 'Chat', heading: 'Chat' },
-      { link: 'Tests', heading: 'Tests' },
-      { link: 'Tools', heading: 'Tools Hub' },
-      { link: 'Settings', heading: 'Settings' },
-      { link: 'Skills', heading: 'Skills' },
-      { link: 'Logs', heading: 'Logs' },
-      { link: 'API Docs', heading: 'API Docs' },
-      { link: 'Status', heading: 'Status' },
-      { link: 'Help', heading: 'Help' },
+    // title: the top bar. heading: the page's own <h1>, where it has one.
+    const routes: Array<{ link: string; title: string; heading?: string }> = [
+      {
+        link: 'Simple Actions',
+        title: 'Simple Actions',
+        heading: 'Simple Actions',
+      },
+      { link: 'Workflows', title: 'Workflows', heading: 'Workflows' },
+      { link: 'Convert', title: 'Convert' },
+      { link: 'Templates', title: 'Templates' },
+      { link: 'Batch Pack', title: 'Batch Pack' },
+      { link: 'Output', title: 'Output' },
+      { link: 'Upload', title: 'Upload', heading: 'Upload' },
+      { link: 'Jobs', title: 'Jobs' },
+      { link: 'Apps Hub', title: 'Apps Hub', heading: 'Fleet Apps Hub' },
+      { link: 'Chat', title: 'Chat', heading: 'Chat' },
+      { link: 'Tests', title: 'Tests', heading: 'Tests' },
+      { link: 'Tools', title: 'Tools Hub' },
+      { link: 'Settings', title: 'Settings', heading: 'Settings' },
+      { link: 'Skills', title: 'Skills', heading: 'Skills' },
+      { link: 'Logs', title: 'Logs', heading: 'Logs' },
+      { link: 'API Docs', title: 'API Docs', heading: 'API Docs' },
+      { link: 'Status', title: 'Status' },
+      { link: 'Help', title: 'Help' },
     ]
-    for (const { link, heading } of routes) {
+    for (const { link, title, heading } of routes) {
       await page.getByRole('link', { name: link, exact: true }).click()
-      await expect(page.getByRole('heading', { name: heading })).toBeVisible()
+      await expect(
+        page
+          .getByRole('banner')
+          .getByRole('heading', { name: title, exact: true }),
+      ).toBeVisible()
+      if (heading) {
+        await expect(
+          page
+            .getByRole('main')
+            .getByRole('heading', { name: heading, exact: true }),
+        ).toBeVisible({ timeout: 20_000 })
+      }
     }
   })
 
@@ -57,14 +77,18 @@ test.describe('LibreOffice MCP dashboard', () => {
 
   test('tools hub shows libreoffice portmanteau', async ({ page }) => {
     await page.goto('/tools')
-    await expect(page.getByText('libreoffice')).toBeVisible({ timeout: 15_000 })
-    await expect(page.getByText('portmanteau')).toBeVisible()
-    await expect(page.getByText('batch_pack')).toBeVisible()
+    await expect(page.getByText('libreoffice', { exact: true })).toBeVisible({
+      timeout: 15_000,
+    })
+    await expect(page.getByText('portmanteau', { exact: true })).toBeVisible()
+    await expect(page.getByText('batch_pack', { exact: true })).toBeVisible()
   })
 
   test('help page shows coworker flows', async ({ page }) => {
     await page.goto('/help')
-    await expect(page.getByText('LibreOffice MCP')).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: 'LibreOffice MCP' }),
+    ).toBeVisible()
     await expect(page.getByText('coworker_weekly_report_pdf')).toBeVisible()
   })
 })
